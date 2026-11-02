@@ -1,1 +1,0 @@
-"""SCDevice-specific simulation definitions."""

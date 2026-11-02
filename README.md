@@ -2,26 +2,33 @@
 
 Umbrella repository for local SCDevice work built on top of `KQCircuits`.
 
+## Projects
+
+- [coursework_sqnl](projects/coursework_sqnl/README.md): SQNL chip, qubit,
+  junction, readout-resonator and simulation source. Code is grouped under
+  `projects/coursework_sqnl/`; existing simulation results
+  are managed separately. Use the project README for current entry points.
+
 ## Repository Model
 
 This repository intentionally uses a submodule layout:
 
 - `SCDevice/`: the umbrella repo you clone, open in VSCode, and push for project-level work
 - `KQCircuits/`: an upstream-derived Git submodule with its own history, remotes, branches, and push target
-- `scdevice_pcells/`: SCDevice-specific chip and qubit code that stays outside upstream `KQCircuits`
+- `projects/<project_name>/`: SCDevice-specific chip and qubit code that stays outside upstream `KQCircuits`
 
 This is not an accidental "Git repo inside another Git repo" setup. The goal is:
 
 - keep local SCDevice code separate from upstream framework code
 - track exactly which `KQCircuits` commit this project depends on
-- let `KQCircuits` keep following upstream without overwriting `scdevice_pcells/`
+- let `KQCircuits` keep following upstream without overwriting `projects/<project_name>/`
 
 The practical consequence is that `KQCircuits` and `SCDevice` are committed separately. If you change submodule code, commit and push `KQCircuits` first. Then go back to `SCDevice`, record the updated submodule pointer, and commit and push `SCDevice`.
 
 ## Layout
 
 - `KQCircuits/`: upstream-derived framework code tracked as a Git submodule
-- `scdevice_pcells/`: SCDevice-specific external code such as chips, qubits, and simulations auto-detected in the standard layout
+- `projects/<project_name>/`: SCDevice-specific external code such as chips, qubits, and simulations auto-detected in the standard layout
 - `util/create_element_from_path.py`: top-level compatibility wrapper used by the VSCode KLayout task
 
 ## Setup
@@ -85,7 +92,7 @@ Important notes:
 
 Use the repository like this during development:
 
-- edit `scdevice_pcells/` for project-specific chips, qubits, and simulations
+- edit `projects/<project_name>/` for project-specific chips, qubits, and simulations
 - edit `KQCircuits/` only for upstream-derived framework changes or loader/tooling changes
 - open `SCDevice/` as the workspace root so the VSCode task paths match the repository layout
 
@@ -93,54 +100,44 @@ For runnable simulation examples and the recommended small HFSS pilot flow, see 
 
 ### Simulation Export Temp Path
 
-KQCircuits writes generated masks and simulation export outputs under `KQC_TMP_PATH`. If `KQC_TMP_PATH` is not set, KQCircuits falls back to the default `tmp` directory derived from its `ROOT_PATH`.
-
-For this repository, the recommended local export base is:
+The coursework_sqnl simulation scripts write default exports under their project:
 
 ```text
-C:\Users\user\JSAHN\SCDevice\tmp
+SCDevice/projects/coursework_sqnl/tmp/<analysis_name>/
 ```
 
-This keeps generated files outside the `KQCircuits` submodule and inside the top-level `SCDevice/tmp` directory, which is already ignored by git.
+This location is derived from the source file, independent of the current working
+directory, and is ignored by Git. `--export-dir` overrides it. Summary-only mode
+and capacitance refinement also read from the project-local default directory.
+Existing files in the old top-level tmp directory are not moved. Use an explicit
+`--export-dir` or `--refine-source` to read earlier results there.
 
-For a one-off PowerShell session:
-
-```powershell
-New-Item -ItemType Directory -Force "C:\Users\user\JSAHN\SCDevice\tmp"
-$env:KQC_TMP_PATH = "C:\Users\user\JSAHN\SCDevice\tmp"
-```
-
-To persist the setting for future terminals and GUI tools:
-
-```powershell
-[Environment]::SetEnvironmentVariable("KQC_TMP_PATH", "C:\Users\user\JSAHN\SCDevice\tmp", "User")
-```
-
-After changing the persistent environment variable, restart VSCode, KLayout, Ansys, or any terminal that launches the export flow.
-
-Editing `KQCircuits/klayout_package/python/kqcircuits/defaults.py` directly is the fastest local override, but it makes the `KQCircuits` submodule dirty and can create extra work when updating from upstream. Prefer `KQC_TMP_PATH` unless the default behavior needs to be changed for this checkout intentionally.
+KQCircuits' own generic mask and simulation tools still use `KQC_TMP_PATH` (or
+its framework default). That environment variable does not override the
+coursework_sqnl project helper. Configure it separately when using those tools;
+no KQCircuits defaults need editing for the project-local export path.
 
 ### `create_element_from_path` Usage
 
-In the standard `SCDevice/KQCircuits` layout, `scdevice_pcells/` is auto-detected. You do not need `KQC_EXTRA_SRC_PATHS` for the built-in sibling package layout.
+In the standard `SCDevice/KQCircuits` layout, `projects/<project_name>/` is auto-detected. You do not need `KQC_EXTRA_SRC_PATHS` for the built-in project package layout.
 
 Accepted path formats include:
 
 - `kqcircuits/...` built-in source paths such as `kqcircuits/chips/demo.py`
-- `scdevice_pcells/...` external source paths such as `scdevice_pcells/chips/sqnl_launchers.py`
+- `projects/<project_name>/...` external source paths such as `projects/coursework_sqnl/chips/sqnl_chip_v2.py`
 - absolute paths under either registered source root
 
 The VSCode `Open in KLayout` task is defined relative to the `SCDevice` workspace root and calls the top-level wrapper at `util/create_element_from_path.py`. That wrapper forwards execution to `KQCircuits/util/create_element_from_path.py`, which keeps the task stable even though the real helper lives inside the submodule.
 
 ### Non-Standard External Packages
 
-If you add external packages outside the standard sibling layout, register them explicitly:
+If you add external packages outside `projects/`, register them explicitly:
 
 ```bash
 export KQC_EXTRA_SRC_PATHS="/absolute/path/to/extra_package_root"
 ```
 
-Use `KQC_EXTRA_SRC_PATHS` only for additional non-standard package roots. The standard sibling `scdevice_pcells/` package is auto-detected.
+Use `KQC_EXTRA_SRC_PATHS` only for additional non-standard package roots. Project packages under `projects/` are auto-detected.
 
 ## Git Workflow
 
@@ -189,7 +186,7 @@ git push -u origin main
 
 The order matters. If you changed `KQCircuits`, push that repository first. Only after the exact `KQCircuits` commit exists on your fork should you update and push the `SCDevice` submodule pointer.
 
-User PCell changes should stay in `scdevice_pcells/` so upstream KQCircuits updates do not overwrite them.
+User PCell changes should stay in `projects/<project_name>/` so upstream KQCircuits updates do not overwrite them.
 
 ## Troubleshooting
 
@@ -201,11 +198,12 @@ This usually means the workspace root and task path do not match. In this reposi
 - make sure the file `SCDevice/util/create_element_from_path.py` exists
 - if your KLayout install path differs from the default, update [.vscode/tasks.json](/Users/yalgaeahn/Research/20_Projects/SCDevice/.vscode/tasks.json)
 
-### `create_element_from_path` Cannot Find `scdevice_pcells`
+### `create_element_from_path` Cannot Find Project PCells
 
-In the standard layout, `SCDevice/KQCircuits` automatically registers sibling `SCDevice/scdevice_pcells`. If that fails:
+The local KQCircuits loader automatically registers Python project packages in
+`SCDevice/projects/<project_name>`. If that fails:
 
-- confirm the repository still has the standard sibling layout
+- confirm the project directory contains `__init__.py` and the repository contains `projects/__init__.py`
 - confirm you are using the local modified `KQCircuits` checkout from this repo
 - if the package lives elsewhere, set `KQC_EXTRA_SRC_PATHS`
 

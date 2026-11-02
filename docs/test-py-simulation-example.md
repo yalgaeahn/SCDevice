@@ -1,6 +1,10 @@
 # `test.py` Simulation Example
 
-This document explains `scdevice_pcells/simulations/test.py`, which is a runnable example for exporting and running `DoublePads` simulations through KQCircuits and Ansys Electronics Desktop (AEDT).
+Historical reference: `test.py` and `ansys_local` are absent from the current
+checkout. See the [coursework_sqnl project](../projects/coursework_sqnl/README.md)
+for current simulation entry points. Commands below document the old workflow.
+
+This document explains `scdevice_pcells/simulations/test.py`, which was an example for exporting and running `DoublePads` simulations through KQCircuits and Ansys Electronics Desktop (AEDT).
 
 The script generates two simulation batches:
 

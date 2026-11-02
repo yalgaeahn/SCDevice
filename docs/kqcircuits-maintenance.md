@@ -30,7 +30,7 @@ yalgaeahn/KQCircuits scdevice-patches
 
 The `scdevice-patches` branch contains both the official upstream history and
 the small KQCircuits changes required by SCDevice. Project-specific PCells that
-do not require framework changes should remain under `scdevice_pcells/` in the
+do not require framework changes should remain under `projects/<project_name>/` in the
 top-level repository.
 
 ## Initial Checkout
@@ -156,7 +156,7 @@ git push origin main
 ## Make an SCDevice-Specific KQCircuits Change
 
 Only modify KQCircuits when the change belongs in the framework or integration
-layer. Prefer `scdevice_pcells/` for project-specific chips, qubits, and
+layer. Prefer `projects/<project_name>/` for project-specific chips, qubits, and
 simulations.
 
 ```bash
