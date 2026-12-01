@@ -1,0 +1,213 @@
+<?xml version='1.0' encoding='utf-8'?>
+<layer-properties>
+  <properties>
+    <frame-color>#d4dce1</frame-color>
+    <fill-color>#d4dce1</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Reference  top_ground</name>
+    <source>1000/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#e9a514</frame-color>
+    <fill-color>#e9a514</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net1  shared_pad</name>
+    <source>1001/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#1667ab</frame-color>
+    <fill-color>#1667ab</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net2  Q1_inner</name>
+    <source>1002/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#ea6349</frame-color>
+    <fill-color>#ea6349</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net3  Q1_outer</name>
+    <source>1003/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#7744bb</frame-color>
+    <fill-color>#7744bb</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net4  Q2_inner</name>
+    <source>1004/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#10a088</frame-color>
+    <fill-color>#10a088</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net5  Q2_outer</name>
+    <source>1005/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#dd508b</frame-color>
+    <fill-color>#dd508b</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net6  Q3_inner</name>
+    <source>1006/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#3d65c4</frame-color>
+    <fill-color>#3d65c4</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net7  Q3_outer</name>
+    <source>1007/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#2faad2</frame-color>
+    <fill-color>#2faad2</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net8  S1_inner</name>
+    <source>1008/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#b74f24</frame-color>
+    <fill-color>#b74f24</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net9  S1_outer</name>
+    <source>1009/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#c47ac6</frame-color>
+    <fill-color>#c47ac6</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net10  S2_inner</name>
+    <source>1010/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#477e25</frame-color>
+    <fill-color>#477e25</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net11  S2_outer</name>
+    <source>1011/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#098980</frame-color>
+    <fill-color>#098980</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net12  S3_inner</name>
+    <source>1012/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#d44839</frame-color>
+    <fill-color>#d44839</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net13  S3_outer</name>
+    <source>1013/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#c18527</frame-color>
+    <fill-color>#c18527</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net14  aux_01</name>
+    <source>1014/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#41769d</frame-color>
+    <fill-color>#41769d</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net15  aux_02</name>
+    <source>1015/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#9061a3</frame-color>
+    <fill-color>#9061a3</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net16  aux_03</name>
+    <source>1016/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#3e9d65</frame-color>
+    <fill-color>#3e9d65</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net17  aux_04</name>
+    <source>1017/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#d24f71</frame-color>
+    <fill-color>#d24f71</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net18  aux_05</name>
+    <source>1018/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#4c8b87</frame-color>
+    <fill-color>#4c8b87</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net19  aux_14</name>
+    <source>1019/0@1</source>
+  </properties>
+  <properties>
+    <frame-color>#ac564d</frame-color>
+    <fill-color>#ac564d</fill-color>
+    <dither-pattern>I0</dither-pattern>
+    <visible>true</visible>
+    <transparent>false</transparent>
+    <width>0</width>
+    <name>Net20  aux_15</name>
+    <source>1020/0@1</source>
+  </properties>
+</layer-properties>

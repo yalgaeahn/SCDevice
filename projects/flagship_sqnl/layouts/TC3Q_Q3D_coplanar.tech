@@ -1,0 +1,22 @@
+UNITS nm
+1000 top_ground SlateGray3 0 0
+1001 shared_pad gold 0 0
+1002 Q1_inner DodgerBlue1 0 0
+1003 Q1_outer LightSkyBlue1 0 0
+1004 Q2_inner SeaGreen3 0 0
+1005 Q2_outer PaleGreen1 0 0
+1006 Q3_inner OrangeRed1 0 0
+1007 Q3_outer salmon 0 0
+1008 S1_inner RoyalBlue1 0 0
+1009 S1_outer SteelBlue1 0 0
+1010 S2_inner SpringGreen3 0 0
+1011 S2_outer aquamarine2 0 0
+1012 S3_inner DarkOrange1 0 0
+1013 S3_outer PeachPuff1 0 0
+1014 aux_01 cyan 0 0
+1015 aux_02 turquoise 0 0
+1016 aux_03 orchid 0 0
+1017 aux_04 plum 0 0
+1018 aux_05 violet 0 0
+1019 aux_14 khaki 0 0
+1020 aux_15 coral 0 0

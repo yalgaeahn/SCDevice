@@ -4,6 +4,8 @@ Umbrella repository for local SCDevice work built on top of `KQCircuits`.
 
 ## Projects
 
+- [flagship_sqnl](projects/flagship_sqnl/README.md) holds the QuantumPro reference
+  layout for the KAIST SQNL TC3Q chip and its planned KQCircuits revisions.
 - [coursework_sqnl](projects/coursework_sqnl/README.md): SQNL chip, qubit,
   junction, readout-resonator and simulation source. Code is grouped under
   `projects/coursework_sqnl/`; existing simulation results
