@@ -1,0 +1,9 @@
+# Project identity — read by humans, AI agents, and Hindsight routing hooks
+id: SCDevice
+site: Shared
+domain: [hardware, fab, sim]
+status: active
+goal: >
+  Superconducting chip/qubit layout, GDS mask generation, and EM simulation export workspace built on KQCircuits and KLayout.
+tools: [KQCircuits, KLayout, Ansys-AEDT, QuantumPro]
+data: []
